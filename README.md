@@ -31,11 +31,52 @@ Apply the migration files of the created app to the database
 Execute Django admin using localhost and create details for 10 entries
 
 ## PROGRAM
+from django.db import models
+
+
+class Car(models.Model):
+    car_id = models.CharField(max_length=20, primary_key=True, help_text="Car ID")
+    brand = models.CharField(max_length=100)
+    model = models.CharField(max_length=100)
+    year = models.IntegerField()
+    price = models.IntegerField()
+    fuel_type = models.CharField(max_length=50)
+    quantity = models.IntegerField()
+    color = models.CharField(max_length=50)
+
+    def __str__(self):
+        return self.brand + " " + self.model
+        from django.db import migrations, models
+
+
+class Migration(migrations.Migration):
+
+    initial = True
+
+    dependencies = [
+    ]
+
+    operations = [
+        migrations.CreateModel(
+            name='Car',
+            fields=[
+                ('car_id', models.CharField(help_text='Car ID', max_length=20, primary_key=True, serialize=False)),
+                ('brand', models.CharField(max_length=100)),
+                ('model', models.CharField(max_length=100)),
+                ('year', models.IntegerField()),
+                ('price', models.IntegerField()),
+                ('fuel_type', models.CharField(max_length=50)),
+                ('quantity', models.IntegerField()),
+                ('color', models.CharField(max_length=50)),
+            ],
+        ),
+    ]
 
 
 
 ## OUTPUT
 
+<img width="1913" height="872" alt="Screenshot 2026-12-07 231304" src="https://github.com/user-attachments/assets/1403395e-91bd-48d5-845b-78a886f01111" />
 
 
 ## RESULT
